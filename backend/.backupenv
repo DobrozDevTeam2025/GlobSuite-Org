@@ -1,0 +1,11 @@
+# Database Configuration (MySQL 8.x)
+DB_ENGINE=mysql
+DB_NAME=globsuite
+DB_USER=root
+DB_PASSWORD=root
+DB_HOST=127.0.0.1
+DB_PORT=3306
+
+# Django Settings
+DJANGO_SECRET_KEY=globsuite-insecure-enterprise-master-key-2026-prod-ready-salt
+DJANGO_DEBUG=True
