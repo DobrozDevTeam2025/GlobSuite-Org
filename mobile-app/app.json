@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "GlobSuite",
+    "slug": "globsuite",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "globsuite",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#142B4A"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "io.globsuite.enterprise"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#142B4A"
+      },
+      "package": "io.globsuite.enterprise"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ]
+  }
+}
+

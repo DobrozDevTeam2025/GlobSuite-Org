@@ -1,0 +1,247 @@
+/* GlobSuite Freight Management System (FMS) — Enterprise Design Tokens & WCAG 2.2 AA Styles */
+:root {
+  --frt-navy: #123456;
+  --frt-deep-navy: #0B1F33;
+  --frt-blue: #2563EB;
+  --frt-teal: #0F9D8A;
+  --frt-bg: #F4F6F8;
+  --frt-surface: #FFFFFF;
+  --frt-border: #D9E1E8;
+  --frt-text: #172B4D;
+  --frt-text-sec: #5B6B7A;
+  --frt-success: #16803C;
+  --frt-warning: #B7791F;
+  --frt-danger: #C0392B;
+  --frt-info: #1D70B8;
+}
+
+.frt-shell {
+  display: flex;
+  height: calc(100vh - 96px);
+  min-height: 480px;
+  background-color: var(--frt-bg);
+  border: 1px solid var(--frt-border);
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--frt-text);
+}
+
+.frt-sidebar {
+  width: 296px;
+  min-width: 296px;
+  height: 100%;
+  min-height: 0;
+  background-color: #0B1F33;
+  color: #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #1E3A5F;
+  overflow: hidden;
+  transition: width 0.22s ease, min-width 0.22s ease;
+}
+
+.frt-sidebar.collapsed {
+  width: 72px;
+  min-width: 72px;
+}
+
+.frt-sidebar-head {
+  flex-shrink: 0;
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.frt-sidebar-nav {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 8px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+
+.frt-sidebar-nav::-webkit-scrollbar { width: 6px; }
+.frt-sidebar-nav::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+.frt-group-title {
+  padding: 10px 10px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+}
+
+.frt-sidebar.collapsed .frt-group-title,
+.frt-sidebar.collapsed .frt-link-label,
+.frt-sidebar.collapsed .frt-head-text {
+  display: none;
+}
+
+.frt-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #CBD5E1;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.frt-nav-link:hover { background-color: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+.frt-nav-link.active { background-color: #2563EB; color: #FFFFFF; font-weight: 600; }
+
+.frt-acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.24s ease, opacity 0.2s ease;
+}
+.frt-acc-body.open { grid-template-rows: 1fr; opacity: 1; }
+
+.frt-acc-inner {
+  overflow: hidden;
+  padding-left: 12px;
+  margin-left: 14px;
+  border-left: 1px solid rgba(148, 163, 184, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.frt-sidebar.collapsed .frt-acc-body { display: none; }
+
+.frt-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--frt-bg);
+}
+
+.frt-topbar {
+  flex-shrink: 0;
+  background-color: var(--frt-surface);
+  border-bottom: 1px solid var(--frt-border);
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.frt-content {
+  flex: 1 1 0%;
+  min-height: 0;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.frt-card {
+  background-color: var(--frt-surface);
+  border: 1px solid var(--frt-border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.frt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.frt-badge-success { background: #E8F5EC; color: #16803C; border: 1px solid #B7DEC3; }
+.frt-badge-warning { background: #FEF6E7; color: #8A5A12; border: 1px solid #F3D49B; }
+.frt-badge-danger  { background: #FDECEB; color: #A62B20; border: 1px solid #F2B5B0; }
+.frt-badge-info    { background: #E9F3FC; color: #1D70B8; border: 1px solid #B5D5F2; }
+.frt-badge-neutral { background: #EEF2F6; color: #172B4D; border: 1px solid #D9E1E8; }
+
+.frt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--frt-border);
+  background: var(--frt-surface);
+  color: var(--frt-text);
+}
+
+.frt-btn-primary { background: var(--frt-blue); border-color: var(--frt-blue); color: #FFFFFF; }
+.frt-btn-teal    { background: var(--frt-teal); border-color: var(--frt-teal); color: #FFFFFF; }
+.frt-btn-danger  { background: var(--frt-danger); border-color: var(--frt-danger); color: #FFFFFF; }
+
+.frt-table-wrap {
+  background: var(--frt-surface);
+  border: 1px solid var(--frt-border);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.frt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.frt-table th {
+  background: #F4F6F8;
+  color: var(--frt-text-sec);
+  font-weight: 700;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--frt-border);
+  white-space: nowrap;
+}
+
+.frt-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--frt-border);
+  color: var(--frt-text);
+}
+
+.frt-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 31, 51, 0.45);
+  z-index: 60;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.frt-drawer-panel {
+  width: 100%;
+  max-width: 560px;
+  background: #FFFFFF;
+  height: 100%;
+  overflow-y: auto;
+  border-left: 1px solid var(--frt-border);
+  padding: 22px;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.18);
+}

@@ -1,0 +1,488 @@
+/* GlobSuite WMS Enterprise Design System & Utility Stylesheet */
+
+/* ==========================================================================
+   1. Base & Reset for WMS
+   ========================================================================== */
+table {
+  width: 100%;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+}
+
+th, td {
+  vertical-align: middle !important;
+}
+
+svg {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   2. CSS Grid & Flexbox Layout Utilities
+   ========================================================================== */
+.flex { display: flex !important; }
+.inline-flex { display: inline-flex !important; }
+.block { display: block !important; }
+.inline-block { display: inline-block !important; }
+.hidden { display: none !important; }
+.flex-col { flex-direction: column !important; }
+.flex-row { flex-direction: row !important; }
+.flex-wrap { flex-wrap: wrap !important; }
+.flex-1 { flex: 1 1 0% !important; }
+.flex-shrink-0 { flex-shrink: 0 !important; }
+
+.items-center { align-items: center !important; }
+.items-start { align-items: flex-start !important; }
+.items-end { align-items: flex-end !important; }
+.items-stretch { align-items: stretch !important; }
+
+.justify-between { justify-content: space-between !important; }
+.justify-center { justify-content: center !important; }
+.justify-end { justify-content: flex-end !important; }
+.justify-start { justify-content: flex-start !important; }
+
+.grid { display: grid !important; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)) !important; }
+
+@media (min-width: 640px) {
+  .sm\:flex-row { flex-direction: row !important; }
+  .sm\:items-center { align-items: center !important; }
+  .sm\:justify-between { justify-content: space-between !important; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .md\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  .md\:flex-row { flex-direction: row !important; }
+  .md\:items-center { align-items: center !important; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .lg\:grid-cols-10 { grid-template-columns: repeat(10, minmax(0, 1fr)) !important; }
+  .lg\:col-span-2 { grid-column: span 2 / span 2 !important; }
+}
+
+/* ==========================================================================
+   3. Gaps & Spacing
+   ========================================================================== */
+.gap-1 { gap: 4px !important; }
+.gap-1\.5 { gap: 6px !important; }
+.gap-2 { gap: 8px !important; }
+.gap-3 { gap: 12px !important; }
+.gap-4 { gap: 16px !important; }
+.gap-5 { gap: 20px !important; }
+.gap-6 { gap: 24px !important; }
+
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 4px !important; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 8px !important; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 12px !important; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 16px !important; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 20px !important; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 24px !important; }
+
+/* Padding */
+.p-1 { padding: 4px !important; }
+.p-1\.5 { padding: 6px !important; }
+.p-2 { padding: 8px !important; }
+.p-2\.5 { padding: 10px !important; }
+.p-3 { padding: 12px !important; }
+.p-3\.5 { padding: 14px !important; }
+.p-4 { padding: 16px !important; }
+.p-5 { padding: 20px !important; }
+.p-6 { padding: 24px !important; }
+
+.px-1 { padding-left: 4px !important; padding-right: 4px !important; }
+.px-1\.5 { padding-left: 6px !important; padding-right: 6px !important; }
+.px-2 { padding-left: 8px !important; padding-right: 8px !important; }
+.px-2\.5 { padding-left: 10px !important; padding-right: 10px !important; }
+.px-3 { padding-left: 12px !important; padding-right: 12px !important; }
+.px-4 { padding-left: 16px !important; padding-right: 16px !important; }
+.px-5 { padding-left: 20px !important; padding-right: 20px !important; }
+
+.py-0\.5 { padding-top: 2px !important; padding-bottom: 2px !important; }
+.py-1 { padding-top: 4px !important; padding-bottom: 4px !important; }
+.py-1\.5 { padding-top: 6px !important; padding-bottom: 6px !important; }
+.py-2 { padding-top: 8px !important; padding-bottom: 8px !important; }
+.py-2\.5 { padding-top: 10px !important; padding-bottom: 10px !important; }
+.py-3 { padding-top: 12px !important; padding-bottom: 12px !important; }
+.py-4 { padding-top: 16px !important; padding-bottom: 16px !important; }
+.py-8 { padding-top: 32px !important; padding-bottom: 32px !important; }
+
+.pt-1 { padding-top: 4px !important; }
+.pt-2 { padding-top: 8px !important; }
+.pt-3 { padding-top: 12px !important; }
+.pb-1 { padding-bottom: 4px !important; }
+.pb-2 { padding-bottom: 8px !important; }
+.pb-3 { padding-bottom: 12px !important; }
+.pb-4 { padding-bottom: 16px !important; }
+.pl-9 { padding-left: 36px !important; }
+.pl-10 { padding-left: 40px !important; }
+.pr-4 { padding-right: 16px !important; }
+
+/* Margin */
+.m-0 { margin: 0 !important; }
+.mt-1 { margin-top: 4px !important; }
+.mt-2 { margin-top: 8px !important; }
+.mt-3 { margin-top: 12px !important; }
+.mt-4 { margin-top: 16px !important; }
+.mb-1 { margin-bottom: 4px !important; }
+.mb-2 { margin-bottom: 8px !important; }
+.mb-4 { margin-bottom: 16px !important; }
+.mx-1\.5 { margin-left: 6px !important; margin-right: 6px !important; }
+.mx-auto { margin-left: auto !important; margin-right: auto !important; }
+
+/* ==========================================================================
+   4. Sizing & Positioning
+   ========================================================================== */
+.w-full { width: 100% !important; }
+.w-2 { width: 8px !important; }
+.w-2\.5 { width: 10px !important; }
+.w-3\.5 { width: 14px !important; }
+.w-4 { width: 16px !important; }
+.w-5 { width: 20px !important; }
+.w-10 { width: 40px !important; }
+
+.h-full { height: 100% !important; }
+.h-1 { height: 4px !important; }
+.h-2 { height: 8px !important; }
+.h-2\.5 { height: 10px !important; }
+.h-3\.5 { height: 14px !important; }
+.h-4 { height: 16px !important; }
+.h-5 { height: 20px !important; }
+.h-10 { height: 40px !important; }
+
+.max-w-md { max-width: 28rem !important; }
+.max-w-lg { max-width: 32rem !important; }
+.max-w-xl { max-width: 36rem !important; }
+.max-h-\[750px\] { max-height: 750px !important; }
+
+.relative { position: relative !important; }
+.absolute { position: absolute !important; }
+.fixed { position: fixed !important; }
+.inset-0 { top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important; }
+.top-3 { top: 12px !important; }
+.left-3 { left: 12px !important; }
+.left-10 { left: 40px !important; }
+.z-50 { z-index: 50 !important; }
+
+/* ==========================================================================
+   5. Typography
+   ========================================================================== */
+.text-\[10px\] { font-size: 10px !important; line-height: 14px !important; }
+.text-\[11px\] { font-size: 11px !important; line-height: 15px !important; }
+.text-xs { font-size: 12px !important; line-height: 16px !important; }
+.text-sm { font-size: 14px !important; line-height: 20px !important; }
+.text-base { font-size: 16px !important; line-height: 24px !important; }
+.text-lg { font-size: 18px !important; line-height: 26px !important; }
+.text-xl { font-size: 20px !important; line-height: 28px !important; }
+.text-2xl { font-size: 24px !important; line-height: 32px !important; }
+
+.font-normal { font-weight: 400 !important; }
+.font-medium { font-weight: 500 !important; }
+.font-semibold { font-weight: 600 !important; }
+.font-bold { font-weight: 700 !important; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+
+.uppercase { text-transform: uppercase !important; }
+.tracking-wider { letter-spacing: 0.05em !important; }
+.truncate { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+.text-left { text-align: left !important; }
+.text-center { text-align: center !important; }
+.text-right { text-align: right !important; }
+
+/* ==========================================================================
+   6. Borders & Rounded Corners
+   ========================================================================== */
+.border { border-width: 1px !important; border-style: solid !important; border-color: var(--gs-border, #D9E1E8) !important; }
+.border-b { border-bottom-width: 1px !important; border-bottom-style: solid !important; border-bottom-color: var(--gs-border, #D9E1E8) !important; }
+.border-t { border-top-width: 1px !important; border-top-style: solid !important; border-top-color: var(--gs-border, #D9E1E8) !important; }
+.border-y { border-top-width: 1px !important; border-bottom-width: 1px !important; border-style: solid !important; border-color: var(--gs-border, #D9E1E8) !important; }
+.border-2 { border-width: 2px !important; border-style: solid !important; }
+.border-4 { border-width: 4px !important; border-style: solid !important; }
+.border-transparent { border-color: transparent !important; }
+
+.rounded { border-radius: 4px !important; }
+.rounded-md { border-radius: 6px !important; }
+.rounded-lg { border-radius: 8px !important; }
+.rounded-xl { border-radius: 12px !important; }
+.rounded-2xl { border-radius: 16px !important; }
+.rounded-3xl { border-radius: 24px !important; }
+.rounded-full { border-radius: 9999px !important; }
+
+.shadow-sm { box-shadow: 0 1px 3px 0 rgba(18, 52, 86, 0.06), 0 1px 2px 0 rgba(18, 52, 86, 0.04) !important; }
+.shadow-md { box-shadow: 0 4px 6px -1px rgba(18, 52, 86, 0.08), 0 2px 4px -1px rgba(18, 52, 86, 0.04) !important; }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgba(18, 52, 86, 0.1), 0 4px 6px -2px rgba(18, 52, 86, 0.05) !important; }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgba(18, 52, 86, 0.25) !important; }
+
+.overflow-hidden { overflow: hidden !important; }
+.overflow-x-auto { overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }
+.overflow-y-auto { overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; }
+
+/* ==========================================================================
+   7. Colors & Palette Mapping
+   ========================================================================== */
+.text-white { color: #FFFFFF !important; }
+.text-slate-200 { color: #E2E8F0 !important; }
+.text-slate-300 { color: #CBD5E1 !important; }
+.text-slate-400 { color: #94A3B8 !important; }
+.text-slate-500 { color: #64748B !important; }
+.text-slate-700 { color: #334155 !important; }
+.text-cyan-400 { color: #22D3EE !important; }
+.text-yellow-400 { color: #FACC15 !important; }
+.text-amber-400 { color: #FBBF24 !important; }
+.text-amber-700 { color: #B45309 !important; }
+.text-red-700 { color: #B91C1C !important; }
+.text-emerald-400 { color: #34D399 !important; }
+.text-emerald-700 { color: #047857 !important; }
+.text-emerald-900 { color: #064E3B !important; }
+.text-blue-300 { color: #93C5FD !important; }
+.text-blue-700 { color: #1D4ED8 !important; }
+
+.text-\[\#172B4D\] { color: var(--gs-text-primary, #172B4D) !important; }
+.text-\[\#5B6B7A\] { color: var(--gs-text-secondary, #5B6B7A) !important; }
+.text-\[\#123456\] { color: #123456 !important; }
+.text-\[\#0B1F33\] { color: #0B1F33 !important; }
+.text-\[\#2563EB\] { color: #2563EB !important; }
+.text-\[\#0F9D8A\] { color: #0F9D8A !important; }
+.text-\[\#16803C\] { color: #16803C !important; }
+.text-\[\#B7791F\] { color: #B7791F !important; }
+.text-\[\#C0392B\] { color: #C0392B !important; }
+.text-\[\#1D70B8\] { color: #1D70B8 !important; }
+
+.bg-white { background-color: var(--gs-card-bg, #FFFFFF) !important; }
+.bg-\[\#F4F6F8\] { background-color: var(--gs-bg, #F4F6F8) !important; }
+.bg-\[\#123456\] { background-color: #123456 !important; }
+.bg-\[\#0B1F33\] { background-color: #0B1F33 !important; }
+.bg-\[\#2563EB\] { background-color: #2563EB !important; }
+.bg-\[\#0F9D8A\] { background-color: #0F9D8A !important; }
+.bg-\[\#16803C\] { background-color: #16803C !important; }
+
+.bg-blue-50 { background-color: #EFF6FF !important; }
+.bg-blue-100 { background-color: #DBEAFE !important; }
+.bg-teal-50 { background-color: #F0FDFA !important; }
+.bg-amber-50 { background-color: #FFFBEB !important; }
+.bg-red-50 { background-color: #FEF2F2 !important; }
+.bg-emerald-50 { background-color: #ECFDF5 !important; }
+.bg-emerald-100 { background-color: #D1FAE5 !important; }
+.bg-slate-50 { background-color: #F8FAFC !important; }
+.bg-slate-100 { background-color: #F1F5F9 !important; }
+.bg-slate-200 { background-color: #E2E8F0 !important; }
+.bg-slate-700 { background-color: #334155 !important; }
+.bg-slate-800 { background-color: #1E293B !important; }
+.bg-slate-900 { background-color: #0F172A !important; }
+
+.border-\[\#D9E1E8\] { border-color: var(--gs-border, #D9E1E8) !important; }
+.border-slate-200 { border-color: #E2E8F0 !important; }
+.border-slate-300 { border-color: #CBD5E1 !important; }
+.border-slate-700 { border-color: #334155 !important; }
+.border-slate-800 { border-color: #1E293B !important; }
+.border-blue-100 { border-color: #DBEAFE !important; }
+.border-blue-200 { border-color: #BFDBFE !important; }
+.border-blue-300 { border-color: #93C5FD !important; }
+.border-blue-400 { border-color: #60A5FA !important; }
+.border-teal-200 { border-color: #99F6E4 !important; }
+.border-emerald-100 { border-color: #D1FAE5 !important; }
+.border-emerald-200 { border-color: #A7F3D0 !important; }
+.border-emerald-300 { border-color: #6EE7B7 !important; }
+.border-amber-200 { border-color: #FDE68A !important; }
+.border-amber-300 { border-color: #FCD34D !important; }
+.border-red-200 { border-color: #FECACA !important; }
+
+/* Semi-transparent backdrops and overlays */
+.bg-black\/50 { background-color: rgba(0, 0, 0, 0.5) !important; }
+.backdrop-blur-sm { backdrop-filter: blur(4px) !important; -webkit-backdrop-filter: blur(4px) !important; }
+.bg-blue-50\/50 { background-color: rgba(239, 246, 255, 0.5) !important; }
+.bg-blue-50\/40 { background-color: rgba(239, 246, 255, 0.4) !important; }
+.bg-blue-50\/30 { background-color: rgba(239, 246, 255, 0.3) !important; }
+.bg-teal-50\/30 { background-color: rgba(240, 253, 250, 0.3) !important; }
+.bg-amber-50\/30 { background-color: rgba(255, 251, 235, 0.3) !important; }
+.bg-amber-50\/40 { background-color: rgba(255, 251, 235, 0.4) !important; }
+.bg-red-50\/30 { background-color: rgba(254, 242, 242, 0.3) !important; }
+.bg-emerald-50\/50 { background-color: rgba(236, 253, 245, 0.5) !important; }
+.bg-emerald-50\/40 { background-color: rgba(236, 253, 245, 0.4) !important; }
+.bg-\[\#F4F6F8\]\/60 { background-color: rgba(244, 246, 248, 0.6) !important; }
+.bg-slate-800\/80 { background-color: rgba(30, 41, 59, 0.8) !important; }
+.bg-blue-900\/60 { background-color: rgba(30, 58, 138, 0.6) !important; }
+
+/* Interactive Hover States */
+.cursor-pointer { cursor: pointer !important; }
+.select-none { user-select: none !important; }
+.transition-colors { transition-property: color, background-color, border-color !important; transition-duration: 150ms !important; }
+.transition-all { transition-property: all !important; transition-duration: 200ms !important; }
+
+.hover\:bg-slate-50:hover { background-color: #F8FAFC !important; }
+.hover\:bg-slate-100:hover { background-color: #F1F5F9 !important; }
+.hover\:bg-slate-200:hover { background-color: #E2E8F0 !important; }
+.hover\:bg-slate-600:hover { background-color: #475569 !important; }
+.hover\:bg-blue-50:hover { background-color: #EFF6FF !important; }
+.hover\:bg-blue-700:hover { background-color: #1D4ED8 !important; }
+.hover\:bg-emerald-50:hover { background-color: #ECFDF5 !important; }
+.hover\:bg-emerald-600:hover { background-color: #059669 !important; }
+.hover\:bg-emerald-700:hover { background-color: #047857 !important; }
+.hover\:bg-teal-700:hover { background-color: #0F766E !important; }
+.hover\:bg-\[\#0B1F33\]:hover { background-color: #0B1F33 !important; }
+.hover\:bg-white:hover { background-color: #FFFFFF !important; }
+
+.hover\:border-\[\#2563EB\]:hover { border-color: #2563EB !important; }
+.hover\:border-\[\#0F9D8A\]:hover { border-color: #0F9D8A !important; }
+.hover\:border-\[\#B7791F\]:hover { border-color: #B7791F !important; }
+.hover\:border-\[\#C0392B\]:hover { border-color: #C0392B !important; }
+.hover\:border-\[\#D9E1E8\]:hover { border-color: var(--gs-border, #D9E1E8) !important; }
+
+.hover\:underline:hover { text-decoration: underline !important; }
+.hover\:text-\[\#172B4D\]:hover { color: #172B4D !important; }
+.hover\:text-emerald-900:hover { color: #064E3B !important; }
+.hover\:text-slate-200:hover { color: #E2E8F0 !important; }
+
+/* Form inputs & tables */
+input, select, textarea {
+  box-sizing: border-box;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #2563EB !important;
+}
+
+.divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-top-width: 1px !important;
+  border-top-style: solid !important;
+  border-top-color: var(--gs-border, #D9E1E8) !important;
+}
+
+/* Modals */
+.wms-modal-backdrop {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  background-color: rgba(11, 31, 51, 0.6) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+}
+
+.wms-modal-dialog {
+  background-color: var(--gs-card-bg, #FFFFFF) !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--gs-border, #D9E1E8) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  padding: 24px !important;
+}
+
+/* Dark Theme Overrides */
+[data-theme='dark'] .bg-white {
+  background-color: var(--gs-card-bg, #0E1D2E) !important;
+}
+
+[data-theme='dark'] .text-\[\#172B4D\] {
+  color: var(--gs-text-primary, #F1F5F9) !important;
+}
+
+[data-theme='dark'] .text-\[\#5B6B7A\] {
+  color: var(--gs-text-secondary, #8FA2B5) !important;
+}
+
+[data-theme='dark'] .border-\[\#D9E1E8\] {
+  border-color: var(--gs-border, #1E334D) !important;
+}
+
+[data-theme='dark'] .bg-\[\#F4F6F8\] {
+  background-color: var(--gs-bg, #071320) !important;
+}
+
+[data-theme='dark'] tr:hover {
+  background-color: var(--gs-hover-bg, #14253A) !important;
+}
+
+[data-theme='dark'] thead {
+  background-color: var(--gs-hover-bg, #14253A) !important;
+}
+
+[data-theme='dark'] input,
+[data-theme='dark'] select,
+[data-theme='dark'] textarea {
+  background-color: var(--gs-input-bg, #0B1726) !important;
+  color: var(--gs-text-primary, #F1F5F9) !important;
+  border-color: var(--gs-border, #1E334D) !important;
+}
+
+/* Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin {
+  animation: spin 1s linear infinite !important;
+}
+
+/* ==========================================================================
+   Accessibility Contrast Safeguards: White-on-White Text Prevention
+   "If the background is white, any text displayed in white should be changed
+   to black to ensure proper visibility and readability."
+   ========================================================================== */
+
+/* Elements with white background classes must never display white text */
+.bg-white.text-white,
+.bg-white .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+.bg-white *:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]).text-white,
+[class*="bg-white/"] .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+[class*="bg-white/"]:not([class*="bg-[#"]):not([class*="bg-blue"]):not([class*="bg-navy"]):not([class*="bg-slate"]).text-white,
+.bg-slate-50 .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+.bg-gray-50 .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+.bg-gray-100 .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]) {
+  color: #111827 !important;
+}
+
+/* Any element with inline white background must never have white text */
+[style*="background: #fff" i].text-white,
+[style*="background: #ffffff" i].text-white,
+[style*="background-color: #fff" i].text-white,
+[style*="background-color: #ffffff" i].text-white,
+[style*="background-color: white" i].text-white,
+[style*="background: white" i].text-white,
+[style*="background: rgb(255, 255, 255)" i].text-white,
+[style*="background-color: rgb(255, 255, 255)" i].text-white,
+[style*="background: #fff" i] .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+[style*="background: #ffffff" i] .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+[style*="background-color: #fff" i] .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+[style*="background-color: #ffffff" i] .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+[style*="background-color: white" i] .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+[style*="background: white" i] .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+[style*="background: rgb(255, 255, 255)" i] .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]),
+[style*="background-color: rgb(255, 255, 255)" i] .text-white:not([class*="bg-"]):not([style*="background"]):not([style*="background-color"]) {
+  color: #111827 !important;
+}
+
+/* Ensure pure white text on white elements also handles inline styles */
+.bg-white [style*="color: #fff" i]:not([class*="bg-"]):not([style*="background"]),
+.bg-white [style*="color: #ffffff" i]:not([class*="bg-"]):not([style*="background"]),
+.bg-white [style*="color: white" i]:not([class*="bg-"]):not([style*="background"]),
+.bg-white [style*="color: rgb(255, 255, 255)" i]:not([class*="bg-"]):not([style*="background"]) {
+  color: #111827 !important;
+}
+
